@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:legends_panel/app/data/repository/general_vision_repository/general_vision_repository.dart';
 import 'package:legends_panel/app/model/general/match_detail.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:legends_panel/l10n/app_localizations.dart';
 
 import '../../layers/presentation/controllers/queues_controller.dart';
 

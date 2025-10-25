@@ -50,8 +50,9 @@ class MasterProvider {
       final response = await _dioClient.get(path);
       if (response.state == CustomState.SUCCESS) {
         for (final name in response.result.data['data'].keys) {
-          championRoom.champions
-              .add(Champion.fromJson(response.result.data['data'], name));
+          championRoom.champions.add(
+            Champion.fromJson(response.result.data['data'], name),
+          );
         }
         _logger.i("Success To get Champion Room ...");
         return championRoom;
@@ -147,8 +148,7 @@ class MasterProvider {
   }
 
   Future<RunesRoom> getRunesRoomOnWeb(String version, String regionKey) async {
-    DioClient _dioClient =
-    DioClient(url: RiotAndRawDragonUrls.riotDragonUrl);
+    DioClient _dioClient = DioClient(url: RiotAndRawDragonUrls.riotDragonUrl);
     final String path = "/cdn/$version/data/$regionKey/runesReforged.json";
     _logger.i("Getting runesRoom ...");
     RunesRoom runesRoom = RunesRoom();
@@ -226,7 +226,9 @@ class MasterProvider {
   Future<UserFavorite> readFavoriteUsersStoredForCurrentGame() async {
     _logger.i("Reading favorite users stored for current game ...");
     try {
-      String userFavoriteStore = await box.read(StorageKeys.userFavoriteForCurrentGameKey);
+      String userFavoriteStore = await box.read(
+        StorageKeys.userFavoriteForCurrentGameKey,
+      );
       if (userFavoriteStore.isNotEmpty) {
         _logger.i("Success to get userFavorite on Local for current game ...");
         return UserFavorite.fromJson(jsonDecode(userFavoriteStore));
@@ -234,7 +236,9 @@ class MasterProvider {
       _logger.i("No userFavorite persisted found for current game ...");
       return UserFavorite();
     } catch (e) {
-      _logger.i("Error to Read persisted favorite users for current game ... $e");
+      _logger.i(
+        "Error to Read persisted favorite users for current game ... $e",
+      );
       return UserFavorite();
     }
   }
@@ -242,7 +246,9 @@ class MasterProvider {
   Future<UserFavorite> readFavoriteUsersStoredForProfile() async {
     _logger.i("Reading favorite users stored for profile ...");
     try {
-      String userFavoriteStore = await box.read(StorageKeys.userFavoriteForProfileKey);
+      String userFavoriteStore = await box.read(
+        StorageKeys.userFavoriteForProfileKey,
+      );
       if (userFavoriteStore.isNotEmpty) {
         _logger.i("Success to get userFavorite on Local for profile ...");
         return UserFavorite.fromJson(jsonDecode(userFavoriteStore));
@@ -255,12 +261,11 @@ class MasterProvider {
     }
   }
 
-
-  String getUserTierImage(String tier){
+  String getUserTierImage(String tier) {
     _logger.i("building Image Tier Url ...");
-    try{
+    try {
       return "images/ranked_mini_emblems/${tier.toLowerCase()}.png";
-    }catch(e){
+    } catch (e) {
       _logger.i("Error to build Tier Image URL ... $e");
       return "";
     }
@@ -270,7 +275,10 @@ class MasterProvider {
     deleteFavoriteUsersForCurrentGame();
     _logger.i("Persisting FavoriteUser for current game ...");
     try {
-      await box.write(StorageKeys.userFavoriteForCurrentGameKey, jsonEncode(usersFavorite));
+      await box.write(
+        StorageKeys.userFavoriteForCurrentGameKey,
+        jsonEncode(usersFavorite),
+      );
       _logger.i("Success to persist favorite user for current game ...");
     } catch (e) {
       _logger.i("Error to persist favorite user for current game ... $e");
@@ -281,14 +289,17 @@ class MasterProvider {
     deleteFavoriteUsersForCurrentGame();
     _logger.i("Persisting FavoriteUser for profile ...");
     try {
-      await box.write(StorageKeys.userFavoriteForProfileKey, jsonEncode(usersFavorite));
+      await box.write(
+        StorageKeys.userFavoriteForProfileKey,
+        jsonEncode(usersFavorite),
+      );
       _logger.i("Success to persist favorite user for profile ...");
     } catch (e) {
       _logger.i("Error to persist favorite user for profile ... $e");
     }
   }
 
-  deleteFavoriteUsersForCurrentGame(){
+  deleteFavoriteUsersForCurrentGame() {
     try {
       _logger.i("deleting favorite users for current game");
       box.remove(StorageKeys.userFavoriteForCurrentGameKey);
@@ -297,7 +308,7 @@ class MasterProvider {
     }
   }
 
-  deleteFavoriteUsersForProfile(){
+  deleteFavoriteUsersForProfile() {
     try {
       _logger.i("deleting favorite users for profile");
       box.remove(StorageKeys.userFavoriteForProfileKey);
@@ -317,9 +328,10 @@ class MasterProvider {
   }
 
   Future<User> getUserOnCloud(String summonerName, String keyRegion) async {
-    DioClient _dioClient =
-        DioClient(url: RiotAndRawDragonUrls.riotBaseUrl(keyRegion));
-    final String path = "/lol/summoner/v4/summoners/by-name/$summonerName";
+    DioClient _dioClient = DioClient(
+      url: RiotAndRawDragonUrls.riotBaseUrl(keyRegion),
+    );
+    final String path = "/lol/summoner/v4/summoners/by-puuid/$summonerName";
     _logger.i("Finding User...");
     try {
       final response = await _dioClient.get(path);
@@ -347,14 +359,16 @@ class MasterProvider {
   Future<StoredRegion> getLastStoredRegion() async {
     _logger.i("Getting LastStoredRegion ...");
     StoredRegion storedRegion = StoredRegion();
-    try{
+    try {
       String lastStoredRegionString = await box.read(StorageKeys.regionKey);
-      if(lastStoredRegionString.isNotEmpty){
-        storedRegion = StoredRegion.fromJson(jsonDecode(lastStoredRegionString));
+      if (lastStoredRegionString.isNotEmpty) {
+        storedRegion = StoredRegion.fromJson(
+          jsonDecode(lastStoredRegionString),
+        );
       }
       _logger.i("Success to get LastStoredRegion ...");
       return storedRegion;
-    }catch(e){
+    } catch (e) {
       _logger.i("Error to get LastStoredRegion $e");
       return storedRegion;
     }
@@ -362,10 +376,10 @@ class MasterProvider {
 
   saveActualRegion(StoredRegion storedRegion) async {
     _logger.i("Saving Actual Region ...");
-    try{
+    try {
       await box.write(StorageKeys.regionKey, jsonEncode(storedRegion));
       _logger.i("Success to persist Actual Region ...");
-    }catch(e){
+    } catch (e) {
       _logger.i("Error to save Actual Region $e");
     }
   }

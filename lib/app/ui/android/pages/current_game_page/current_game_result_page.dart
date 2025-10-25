@@ -9,7 +9,7 @@ import 'package:legends_panel/app/layers/presentation/controllers/queues_control
 import 'package:legends_panel/app/model/current_game_spectator/current_game_participant.dart';
 import 'package:legends_panel/app/ui/android/components/timer_text.dart';
 import 'package:legends_panel/app/ui/android/pages/current_game_page/current_game_participant_card.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:legends_panel/l10n/app_localizations.dart';
 
 class CurrentGameResultPage extends StatelessWidget {
   final CurrentGameResultController _currentGameResultController =

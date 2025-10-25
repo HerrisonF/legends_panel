@@ -33,7 +33,6 @@ class _RegionDropDownComponentState extends State<RegionDropDownComponent> {
     'NA',
     'OC',
     'TR',
-    'RU'
   ];
 
   String selectedLocation = 'NA';
@@ -57,7 +56,7 @@ class _RegionDropDownComponentState extends State<RegionDropDownComponent> {
       ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color: Theme.of(context).backgroundColor,
+        color: Theme.of(context).primaryColor,
       ),
       child: DropdownButton(
         isExpanded: true,
@@ -68,7 +67,7 @@ class _RegionDropDownComponentState extends State<RegionDropDownComponent> {
         ),
         elevation: 8,
         underline: SizedBox.shrink(),
-        dropdownColor: Theme.of(context).backgroundColor,
+        dropdownColor: Theme.of(context).primaryColor,
         value: selectedLocation,
         onChanged: widget.isLoading ? null : (newValue) {
           setState(() {

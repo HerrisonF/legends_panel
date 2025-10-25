@@ -19,7 +19,7 @@
   "@titleProfilePage": {
     "description": "Search for a profile"
   },
-  "hintSummonerName": "Summoner's name",
+  "hintSummonerName": "Game Name + #TAG",
   "@hintSummonerName": {
     "description": "Summoner's name"
   },

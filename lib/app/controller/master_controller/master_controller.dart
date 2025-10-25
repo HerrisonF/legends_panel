@@ -226,11 +226,13 @@ class MasterController {
   }
 
   getCurrentUserOnCloud(String userName, String keyRegion) async {
+   // String newUserName = userName.replaceAll('#', '-');
     userForCurrentGame =
         await _masterRepository.getUserOnCloud(userName, keyRegion);
   }
 
   getUserProfileOnCloud(String userName, String keyRegion) async {
+   // String newUserName = userName.replaceAll('#', '-');
     userForProfile =
         await _masterRepository.getUserOnCloud(userName, keyRegion);
   }

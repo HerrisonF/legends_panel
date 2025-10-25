@@ -10,7 +10,7 @@ import 'package:legends_panel/app/controller/profile_controller/profile_result_g
 import 'package:legends_panel/app/core/utils/screen_utils.dart';
 import 'package:legends_panel/app/model/general/match_detail.dart';
 import 'package:legends_panel/app/ui/android/components/dots_loading.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:legends_panel/l10n/app_localizations.dart';
 
 import '../../../../../layers/presentation/controllers/queues_controller.dart';
 

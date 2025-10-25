@@ -227,7 +227,7 @@ class ProfileController {
   _showUserNotFoundMessage() {
     stopUserLoading();
     isShowingMessage.value = true;
-    Future.delayed(Duration(seconds: 3)).then((value) {
+    Future.delayed(Duration(seconds: 2)).then((value) {
       isShowingMessage.value = false;
     });
   }

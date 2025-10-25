@@ -8,11 +8,10 @@ import 'package:legends_panel/app/controller/master_controller/master_controller
 import 'package:legends_panel/app/controller/profile_controller/profile_controller.dart';
 import 'package:legends_panel/app/core/utils/screen_utils.dart';
 import 'package:legends_panel/app/ui/android/components/dots_loading.dart';
+import 'package:legends_panel/l10n/app_localizations.dart';
 
 import 'item_match_list_game_card.dart';
 import 'mastery_champions.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FoundUserComponent extends StatefulWidget {
   const FoundUserComponent({Key? key}) : super(key: key);

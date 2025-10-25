@@ -4,7 +4,7 @@
   "appNameSubTitle": "Summoner",
   "titleCurrentGamePage": "Assista à um jogo em andamento",
   "titleProfilePage": "Procure por um perfil",
-  "hintSummonerName": "Nome do Invocador",
+  "hintSummonerName": "Nome no jogo + #TAG",
   "inputValidatorHome": "Esse campo é obrigatório !",
   "buttonMessageSearch": "Procurar",
   "buttonMessageUserNotFound": "Usuário não encontrado !",

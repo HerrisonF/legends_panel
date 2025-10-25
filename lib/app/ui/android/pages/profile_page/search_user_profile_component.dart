@@ -8,7 +8,7 @@ import 'package:legends_panel/app/core/utils/screen_utils.dart';
 import 'package:legends_panel/app/ui/android/components/dots_loading.dart';
 import 'package:legends_panel/app/ui/android/components/header_screen_information.dart';
 import 'package:legends_panel/app/ui/android/components/region_dropdown_component.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:legends_panel/l10n/app_localizations.dart';
 
 class SearchUserProfileComponent extends StatefulWidget {
   const SearchUserProfileComponent({Key? key}) : super(key: key);
@@ -81,21 +81,33 @@ class _SearchUserProfileComponentState
                   padding: const EdgeInsets.symmetric(horizontal: 40),
                   child: _buttonSearchSummoner(),
                 ),
+                ValueListenableBuilder(
+                  valueListenable: _profileController.isUserLoading,
+                  builder: (context, loading, _) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 40),
+                      alignment: Alignment.center,
+                      child: Text(whichMessageShowToUser(loading)),
+                    );
+                  },
+                ),
+                SizedBox(height: 15,),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 40),
                   child: ValueListenableBuilder(
-                      valueListenable: _profileController.isUserLoading,
-                      builder: (context, value, _) {
-                        return RegionDropDownComponent(
-                          initialRegion: initialRegion,
-                          onRegionChoose: (region) {
-                            setState(() {
-                              _profileController.saveActualRegion(region);
-                            });
-                          },
-                          isLoading: _profileController.isUserLoading.value,
-                        );
-                      }),
+                    valueListenable: _profileController.isUserLoading,
+                    builder: (context, value, _) {
+                      return RegionDropDownComponent(
+                        initialRegion: initialRegion,
+                        onRegionChoose: (region) {
+                          setState(() {
+                            _profileController.saveActualRegion(region);
+                          });
+                        },
+                        isLoading: _profileController.isUserLoading.value,
+                      );
+                    },
+                  ),
                 ),
                 // Container(
                 //   alignment: Alignment.center,
@@ -113,6 +125,13 @@ class _SearchUserProfileComponentState
         ],
       ),
     );
+  }
+
+  String whichMessageShowToUser(bool loading) {
+
+    return  loading ?  "" : _profileController.isShowingMessage.value
+        ? AppLocalizations.of(context)!.buttonMessageUserNotFound
+        : "";
   }
 
   // _mostSearchedPlayers() {
@@ -253,50 +272,40 @@ class _SearchUserProfileComponentState
   Container _buttonSearchSummoner() {
     return Container(
       margin: EdgeInsets.symmetric(
-          vertical:
-              ScreenUtils.screenWidthSizeIsBiggerThanNexusOne() ? 45 : 20),
+        vertical: ScreenUtils.screenWidthSizeIsBiggerThanNexusOne() ? 45 : 20,
+      ),
       height: 55,
       child: ValueListenableBuilder(
-          valueListenable: _profileController.isUserLoading,
-          builder: (context, value, _) {
-            return OutlinedButton(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    whichMessageShowToUser(),
-                    style: GoogleFonts.montserrat(
-                      color: Colors.white,
-                      fontSize:
-                          ScreenUtils.screenWidthSizeIsBiggerThanNexusOne()
-                              ? 15
-                              : 12,
-                      fontWeight: FontWeight.w500,
-                    ),
+        valueListenable: _profileController.isUserLoading,
+        builder: (context, loading, _) {
+          return OutlinedButton(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  loading
+                      ? AppLocalizations.of(context)!.searching
+                      : AppLocalizations.of(context)!.buttonMessageSearch,
+                  style: GoogleFonts.montserrat(
+                    color: Colors.white,
+                    fontSize: ScreenUtils.screenWidthSizeIsBiggerThanNexusOne()
+                        ? 15
+                        : 12,
+                    fontWeight: FontWeight.w500,
                   ),
-                  if (_profileController.isUserLoading.value) DotsLoading()
-                ],
-              ),
-              onPressed: _profileController.isShowingMessage.value
-                  ? null
-                  : () {
-                      _searchForUserOnCloud();
-                    },
-            );
-          }),
+                ),
+                if (_profileController.isUserLoading.value) DotsLoading(),
+              ],
+            ),
+            onPressed: loading
+                ? null
+                : () {
+                    _searchForUserOnCloud();
+                  },
+          );
+        },
+      ),
     );
-  }
-
-  String whichMessageShowToUser() {
-    return _profileController.isUserFound.value
-        ? AppLocalizations.of(context)!.userFound
-        : _profileController.isUserLoading.value
-            ? AppLocalizations.of(context)!.searching
-            : _profileController.isShowingMessage.value
-                ? AppLocalizations.of(context)!.buttonMessageUserNotFound
-                : _profileController.isShowingMessageUserIsNotPlaying.value
-                    ? AppLocalizations.of(context)!.buttonMessageGameNotFound
-                    : AppLocalizations.of(context)!.buttonMessageSearch;
   }
 
   _inputSummonerName() {
@@ -311,8 +320,9 @@ class _SearchUserProfileComponentState
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context)!.hintSummonerName,
               hintStyle: TextStyle(
-                fontSize:
-                    ScreenUtils.screenWidthSizeIsBiggerThanNexusOne() ? 16 : 12,
+                fontSize: ScreenUtils.screenWidthSizeIsBiggerThanNexusOne()
+                    ? 16
+                    : 12,
               ),
               errorStyle: TextStyle(
                 fontWeight: FontWeight.w500,
@@ -339,8 +349,9 @@ class _SearchUserProfileComponentState
   _searchForUserOnCloud() {
     if (formKey.currentState!.validate()) {
       FocusScope.of(context).unfocus();
-      _profileController
-          .getUser(_profileController.getLastStoredRegionForProfile());
+      _profileController.getUser(
+        _profileController.getLastStoredRegionForProfile(),
+      );
     }
   }
 }

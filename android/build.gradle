@@ -1,29 +1,50 @@
-buildscript {
-    ext.kotlin_version = '1.8.0'
-    repositories {
-        google()
-        jcenter()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.1.2'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
+plugins {
+    id "com.android.application" version "8.13.0" apply false
+    id "org.jetbrains.kotlin.android" version "2.2.20" apply false
 }
 
+// Configurações aplicadas a todos os subprojetos (ex: :app, :moduleX etc)
 allprojects {
     repositories {
-        google()
-        jcenter()
+        google()       // Repositório oficial do Google
+        mavenCentral() // Repositório padrão da comunidade
+        maven { url 'https://jitpack.io' } // Jitpack (dependências do GitHub)
+    }
+
+    // Forçar compileSdkVersion 36 para todos os projetos Android
+    afterEvaluate { project ->
+        if (project.hasProperty("android")) {
+            project.android.compileSdkVersion = 36
+
+            // Opcional: também ajustar targetSdkVersion
+            project.android.defaultConfig.targetSdkVersion = 36
+        }
     }
 }
 
+// Isso evita conflitos entre dependências que usam versões diferentes do Kotlin.
+configurations.all {
+    resolutionStrategy.eachDependency { details ->
+        if (details.requested.group == 'org.jetbrains.kotlin') {
+            details.useVersion "$kotlin_version"
+        }
+    }
+}
+
+// Define o diretório de build do projeto raiz (vai gerar em ../build)
 rootProject.buildDir = '../build'
+
+// Ajuda o android studio a encontrar o caminho da pasta para o apk no emulador
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+subprojects {
     project.evaluationDependsOn(':app')
 }
 
+// Cria a task "clean" (sobrescreve a padrão do Gradle)
+// Essa task apaga completamente o diretório de build do projeto
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 final ThemeData appThemeData = ThemeData(
   primaryColor: Colors.blue,
-  backgroundColor: Color(0xFF4248A5),
   inputDecorationTheme: InputDecorationTheme(
     labelStyle: GoogleFonts.montserrat(color: Colors.white),
     fillColor: Colors.white,
